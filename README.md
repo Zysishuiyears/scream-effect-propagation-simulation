@@ -5,58 +5,80 @@
 **Pulse-driven information diffusion and intervention simulation on directed social networks with SEIR-style state transitions**
 
 <p>
+  Jiang Zhengxu<sup>1</sup> · Yao Jiaqi<sup>1</sup> · Meng Lingjun<sup>2</sup> · Wang Jian<sup>2</sup> · Cao Yongchang<sup>2</sup>
+</p>
+
+<p>
+  <sup>1</sup> Haide College, Ocean University of China<br>
+  <sup>2</sup> School of Mathematical Sciences, Ocean University of China
+</p>
+
+<p><em>Mathematical Modeling and Its Applications, 2023, 12(4)</em></p>
+
+<p>
   <a href="README.md"><b>English</b></a> |
   <a href="README.zh-CN.md">简体中文</a>
 </p>
 
 <p>
-  <a href="https://github.com/Zysishuiyears/scream-effect-propagation-simulation">
-    <img src="https://img.shields.io/badge/GitHub-Repository-181717?logo=github" alt="GitHub repository">
-  </a>
   <a href="https://doi.org/10.19943/j.2095-3070.jmmia.2023.04.09">
     <img src="https://img.shields.io/badge/Paper-DOI-2f6f9f" alt="Paper DOI">
   </a>
-  <img src="https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white" alt="Python 3.10+">
-  <img src="https://img.shields.io/badge/Model-Pulse%20%2B%20SEIR-7B2CBF" alt="Pulse plus SEIR model">
+  <a href="https://snap.stanford.edu/data/ego-Facebook.html">
+    <img src="https://img.shields.io/badge/Data-SNAP%20ego--Facebook-0A7E8C" alt="SNAP ego-Facebook dataset">
+  </a>
+  <a href="#publication-and-citation">
+    <img src="https://img.shields.io/badge/Citation-BibTeX-7B2CBF" alt="Citation">
+  </a>
+  <a href="requirements.txt">
+    <img src="https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white" alt="Python 3.10+">
+  </a>
 </p>
 
 <p>
-  <a href="#background-and-motivation">Background</a> ·
+  <a href="#background-and-contributions">Background</a> ·
   <a href="#model-overview">Model</a> ·
   <a href="#data-and-experiment-setup">Experiment</a> ·
   <a href="#baseline-propagation">Results</a> ·
   <a href="#controlling-the-scream-effect">Interventions</a> ·
-  <a href="#quick-start">Quick start</a> ·
+  <a href="#installation-and-quick-start">Quick start</a> ·
   <a href="#publication-and-citation">Citation</a>
 </p>
 
 </div>
 
-## Background and motivation
+**Scream Effect Propagation Simulation** studies how repeated attention pulses interact with network influence, heterogeneous interest thresholds, and SEIR-style states to trigger bursty information diffusion. On a SNAP-derived directed network with 324 nodes and 5,028 edges, the study compares threshold, pulse-intensity, and structural interventions; removing network cores produces the strongest suppression in the reported experiments.
 
-Online information does not always diffuse at a steady rate. A striking post can be amplified by influential users, repeatedly resurfaced by recommendation and discussion, and pushed through the network in a succession of attention bursts. The paper calls this sudden, high-frequency amplification the **scream effect**: an information item temporarily dominates the surrounding information environment, attracts large-scale participation, and may reinforce information cocoons and homogeneous exposure.
+<p align="center">
+  <img src="figures/readme/visual-summary.png" alt="Visual summary of repeated propagation peaks and k-core intervention" width="900">
+</p>
 
-This behavior is difficult to describe with a single static transmission rate. Its evolution depends on four coupled questions:
+<p align="center"><em>From formation to control: repeated attention pulses create successive propagation peaks, while core-aware intervention sharply reduces diffusion reach.</em></p>
 
-1. **Who can amplify the message?** Users occupy heterogeneous structural positions and have different levels of influence.
-2. **When does amplification occur?** Attention arrives in short, repeated pulses rather than as a smooth signal.
-3. **Who decides to participate?** Each user responds only after accumulated influence crosses an individual interest threshold.
-4. **How can diffusion be controlled?** Interventions can act on users' thresholds, the burst intensity, or the network's structural core.
+<table>
+  <tr>
+    <td width="25%" align="center"><b>324</b><br>Nodes</td>
+    <td width="25%" align="center"><b>5,028</b><br>Directed edges</td>
+    <td width="25%" align="center"><b>7</b><br>Attention pulses</td>
+    <td width="25%" align="center"><b>3</b><br>Interventions</td>
+  </tr>
+</table>
 
-The project combines these ingredients in a directed, weighted social network and tracks the resulting process with `S → E → I → R` states. It then compares three intervention strategies on a real network topology derived from Stanford SNAP ego-Facebook data.
+<p align="center"><sub>Published experiment at a glance</sub></p>
 
-## Research questions and contributions
+## Background and contributions
 
-| Research question | Modeling choice | What the simulation reveals |
-| --- | --- | --- |
-| How do repeated attention shocks create bursty diffusion? | A family of non-overlapping pulse functions modulates proactive influence | Each pulse produces a new propagation peak, while later peaks weaken as reachable paths are exhausted |
-| How does network position shape amplification? | LeaderRank-style node importance and normalized incoming-edge weights | Highly connected and structurally central users can open many downstream paths |
-| Why do some users propagate while others remain silent? | Heterogeneous interest thresholds and stochastic latent periods | Threshold crossing controls entry into the diffusion process and changes both delay and final reach |
-| Which interventions are most effective? | Threshold increase, pulse attenuation, and `k`-core removal | All three suppress diffusion in the tested setting; structural core removal produces the strongest reduction |
+Online information does not always diffuse at a steady rate. A striking post can be amplified by influential users, repeatedly resurfaced through recommendation and discussion, and pushed through a network in a succession of attention bursts. The paper calls this sudden, high-frequency amplification the **scream effect**: an information item temporarily dominates the surrounding information environment, attracts large-scale participation, and may reinforce information cocoons and homogeneous exposure.
 
-The resulting framework links a mechanism-level description of attention competition to interpretable network interventions, and organizes the model components, experiment scripts, and result figures around the same research questions.
+A static transmission rate cannot explain the whole process. The model must capture who can amplify a message, when that influence surges, which users decide to participate, and how the diffusion can be interrupted. This project addresses those questions through three connected contributions:
+
+1. **Pulse-driven temporal mechanism.** A family of attention pulses represents repeated outbreaks rather than smooth, constant influence.
+2. **Influence–threshold state dynamics.** LeaderRank, normalized incoming-edge weights, heterogeneous interest thresholds, and stochastic latent periods drive the `S → E → I → R` process.
+3. **Interpretable intervention design.** Raising thresholds, reducing pulse intensity, and removing selected `k`-cores target individual response, temporal amplification, and network structure, respectively.
 
 ## Model overview
+
+### Method at a glance
 
 ```mermaid
 flowchart LR
@@ -73,9 +95,24 @@ flowchart LR
     R --> O["State curves and intervention comparisons"]
 ```
 
-### Directed influence and threshold activation
+### Propagation process and state dynamics
 
-Let `G = (V, E)` be a directed social network. For an edge from upstream user `v_k` to user `v_i`, the normalized incoming-edge bias is
+<p align="center">
+  <img src="figures/paper/figure-02-information-propagation-flow.png" alt="Information propagation flow in the pulse-driven SEIR model" width="940">
+</p>
+
+<p align="center"><em>Figure 2. The outbreak source enters I. Downstream users remain in S while influence stays below threshold; after crossing it, they enter E, I, and finally R.</em></p>
+
+| State | Interpretation in information diffusion | Transition |
+| --- | --- | --- |
+| `S` — Susceptible | Has not joined the diffusion process | Remains `S` until passive influence exceeds the threshold |
+| `E` — Exposed | Has been activated but is not yet propagating | Enters `I` after a latent time $T\sim\operatorname{Geo}(p)$ |
+| `I` — Propagating | Actively passes the information to downstream users | Enters `R` after its propagation paths are completed |
+| `R` — Removed | Has completed propagation and no longer participates | Terminal state for the current information item |
+
+### Influence and threshold equations
+
+Let $G=(V,E)$ be a directed social network. For an edge from upstream user $v_k$ to user $v_i$, the normalized incoming-edge bias is
 
 $$
 r_{ki} =
@@ -91,15 +128,17 @@ w_i^+(t)
 \left(1 + \sum_{\ell=1}^{m}\delta_\ell(t-t_0)\right).
 $$
 
-The outbreak source `v_{i_0}` can immediately express this influence. A non-source user must first cross its threshold, after which the propagation factor `μ_i(t)` scales the influence by the accumulated response:
+The outbreak source $v_{i_0}$ can immediately express this influence. A non-source user must first cross its threshold, after which the propagation factor $\mu_i(t)$ scales the influence by the accumulated response:
 
 $$
 \widehat{w_i^+}(t)=
 \begin{cases}
-w_i^+(t), & i=i_0,\\[4pt]
-\chi_i(t)\mu_i(t)w_i^+(t), & i\ne i_0,
+w_i^+(t), & i=i_0,\cr
+\chi_i(t)\mu_i(t)w_i^+(t), & i\ne i_0.
 \end{cases}
-\qquad
+$$
+
+$$
 \mu_i(t)=\frac{w_i^-(t)}{\theta_i}.
 $$
 
@@ -112,28 +151,13 @@ w_i^-(t)
 \quad + e^{-\lambda}w_i^-(t-1).
 $$
 
-The user joins the propagation process only after this accumulated influence crosses their interest threshold `θ_i`:
+The user joins the propagation process only after this accumulated influence crosses the interest threshold $\theta_i$:
 
 $$
 \chi_i(t)=\mathbf{1}\left[w_i^-(t)>\theta_i\right].
 $$
 
 In short, **node importance determines who can amplify, the pulse family determines when amplification occurs, and edge weights plus interest thresholds determine whether that influence triggers a new propagator**.
-
-### SEIR-style state dynamics
-
-| State | Interpretation in information diffusion | Transition |
-| --- | --- | --- |
-| `S` — Susceptible | Has not joined the diffusion process | Remains `S` until passive influence exceeds the threshold |
-| `E` — Exposed | Has been activated but is not yet propagating | Enters `I` after a latent time `T ~ Geo(p)` |
-| `I` — Propagating | Actively passes the information to downstream users | Enters `R` after its propagation paths are completed |
-| `R` — Removed | Has completed propagation and no longer participates | Terminal state for the current information item |
-
-<p align="center">
-  <img src="figures/paper/figure-02-information-propagation-flow.png" alt="Information propagation flow in the pulse-driven SEIR model" width="940">
-</p>
-
-<p align="center"><em>Figure 2. The outbreak source enters I. Downstream users remain in S while influence stays below threshold; after crossing it, they enter E, I, and finally R.</em></p>
 
 ## Data and experiment setup
 
@@ -144,26 +168,28 @@ The simulation network is constructed from the [Stanford SNAP ego-Facebook datas
     <td width="50%" align="center">
       <img src="figures/paper/figure-01-social-network.png" alt="Social-network topology shown as Figure 1 in the paper" width="100%"><br>
       <b>Paper Figure 1 · Social-network structure</b><br>
-      <sub>An overview of the small-world, clustered, and heterogeneous structure motivating the directed-network model.</sub>
+      <em>Small-world, clustered, and heterogeneous structure motivating the directed-network model.</em>
     </td>
     <td width="50%" align="center">
       <img src="figures/source/network-exports/121.png" alt="Project network visualization exported from Gephi" width="100%"><br>
       <b>Project network visualization</b><br>
-      <sub>A Gephi view used to inspect communities, dense regions, and structurally central users.</sub>
+      <em>A Gephi view of communities, dense regions, and structurally central users.</em>
     </td>
   </tr>
 </table>
 
-| Setting | Value used in the paper |
+### Published simulation configuration
+
+| Setting | Value reported in the paper |
 | --- | --- |
 | Network | 324 nodes, 5,028 directed edges |
-| Pulse family | `m = 7` attention pulses |
-| Maximum pulse intensity | `3` |
-| Pulse interval radius | `ε = 3` |
-| Initial mean interest threshold | `0.6` |
+| Pulse family | $m=7$ attention pulses |
+| Maximum pulse intensity | $3$ |
+| Pulse interval radius | $\varepsilon=3$ |
+| Initial mean interest threshold | $0.6$ |
 | Outbreak source | Randomly selected from the top 10% of nodes by degree |
-| Edge influence weight | Independently sampled from `U[0,1]` |
-| Intervention outcome | `R`-state proportion at each iteration; the final `R` proportion summarizes completed diffusion reach |
+| Edge influence weight | Independently sampled from $U[0,1]$ |
+| Intervention outcome | Proportion of nodes in state `R`; the terminal value summarizes completed diffusion reach |
 
 ## Baseline propagation
 
@@ -174,17 +200,17 @@ The baseline experiment asks whether repeated attention shocks can reproduce the
     <td width="50%" align="center">
       <img src="figures/paper/figure-05-state-populations.png" alt="Baseline S E I R population dynamics in Figure 5" width="100%"><br>
       <b>Figure 5 · State evolution</b><br>
-      <sub>S falls rapidly; E and I rise in sequence; R eventually dominates.</sub>
+      <em>S falls rapidly; E and I rise in sequence; R eventually dominates.</em>
     </td>
     <td width="50%" align="center">
       <img src="figures/paper/figure-06-propagating-population.png" alt="Proportion of users participating in propagation over time" width="100%"><br>
       <b>Figure 6 · Pulse-aligned participation</b><br>
-      <sub>Each new pulse creates a visible peak in the E + I population.</sub>
+      <em>Each new pulse creates a visible peak in the per-iteration propagation population.</em>
     </td>
   </tr>
 </table>
 
-**Observation.** The susceptible population contracts quickly, while exposed and propagating users rise and reach successive peaks. Near the main outbreak peak, roughly half of the users are simultaneously in the propagating state. The `E + I` curve also exhibits a sequence of local peaks aligned with repeated information pulses.
+**Observation.** The susceptible population contracts quickly, while exposed and propagating users rise and reach successive peaks. At the main outbreak peak, more than 40% of users are simultaneously in the propagating state. The per-iteration propagation curve also exhibits a sequence of local peaks aligned with repeated information pulses.
 
 **Mechanism.** Early pulses activate densely connected and influential users, opening many downstream paths at once. As more users complete propagation and enter `R`, fewer unvisited paths remain, so later pulses generate progressively weaker peaks.
 
@@ -192,7 +218,7 @@ The baseline experiment asks whether repeated attention shocks can reproduce the
 
 ## Controlling the scream effect
 
-The intervention experiments use the final participating population as a common outcome and modify one mechanism at a time.
+The intervention experiments modify one mechanism at a time and compare the resulting diffusion coverage.
 
 ### 1. Raising interest thresholds
 
@@ -208,9 +234,9 @@ Raising the threshold means that a user must accumulate stronger passive influen
   <img src="figures/source/result-plots/threshold-sensitivity.png" alt="Diffusion outcomes under different mean interest thresholds" width="720">
 </p>
 
-<p align="center"><em>Threshold-sensitivity result corresponding to the experiment in Figure 7, shown with the threshold labels used by the experiment script.</em></p>
+<p align="center"><em>Figure 7 experiment, re-plotted with the threshold settings 0.6, 0.7, 0.9, 1.0, and 1.1.</em></p>
 
-**Observation.** As the mean threshold increases from `0.6` to `1.1`, diffusion begins later and the final participating proportion declines substantially.
+**Observation.** As the mean threshold increases from $0.6$ to $1.1$, diffusion begins later and the final participating proportion declines substantially.
 
 **Mechanism.** More users fail to accumulate enough influence to cross their thresholds, so they remain in `S` and do not create new downstream propagation paths.
 
@@ -248,25 +274,27 @@ A `k`-core captures a densely interconnected group of central users. Removing a 
 
 <p align="center"><em>Figure 9. Propagation outcomes after removing different network `k`-cores.</em></p>
 
-**Observation.** Removing the tested `k`-cores produces a much larger reduction than the two parameter-only interventions. Lower `k` values remove a broader core set and produce stronger suppression; in the most aggressive setting shown, the final participating proportion remains below `0.2`.
+**Observation.** Removing the tested `k`-cores produces a much larger reduction than the two parameter-only interventions. Lower $k$ values remove a broader core set and produce stronger suppression; in the strongest setting shown, the final participating proportion remains below $0.2$.
 
 **Mechanism.** Central users are not merely high-degree individuals: they form mutually reinforcing structures and bridge propagation between communities. Blocking these structures eliminates many paths simultaneously.
 
 **Takeaway.** Targeting structurally central user groups is the strongest of the three tested strategies, and it can be combined with threshold or pulse-based controls.
 
-## Key findings
+## Results at a glance
 
 | Finding | Evidence | Implication |
 | --- | --- | --- |
-| Repeated pulses create repeated participation peaks | Baseline `E + I` curve | Bursty attention must be modeled as a time-varying process |
+| Repeated pulses create repeated participation peaks | Per-iteration propagation curve | Bursty attention must be modeled as a time-varying process |
 | Network heterogeneity concentrates amplification | Dense communities and high-influence nodes | Structural position matters alongside individual response |
 | Higher interest thresholds increase delay and reduce reach | Threshold sensitivity experiment | User-side discernment can interrupt propagation paths |
 | Lower pulse intensity weakens final coverage | Pulse sensitivity experiment | Limiting repeated amplification can slow diffusion |
 | `k`-core removal gives the strongest suppression | Structural intervention experiment | Core-aware intervention can block many paths at once |
 
-Together, the experiments show that the scream effect emerges from the interaction of **temporal shocks, heterogeneous influence, individual activation thresholds, and network topology**. Effective control can target any one of these layers, while combined strategies offer a natural direction for stronger intervention.
+Together, the experiments show that the scream effect emerges from the interaction of **temporal shocks, heterogeneous influence, individual activation thresholds, and network topology**.
 
-## Quick start
+## Installation and quick start
+
+### Install
 
 ```powershell
 git clone https://github.com/Zysishuiyears/scream-effect-propagation-simulation.git
@@ -274,46 +302,46 @@ cd scream-effect-propagation-simulation
 
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+# macOS/Linux: source .venv/bin/activate
+
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-Run the experiment that matches the research question:
+### Run the baseline
 
 ```powershell
-python main.py   # Baseline S/E/I/R evolution and propagation peaks
-python main2.py  # Interest-threshold comparison
-python main3.py  # Pulse-intensity comparison
-python main4.py  # k-core removal comparison
+python main.py
 ```
 
-The scripts read `nodes.csv` and `edges.csv`, display Matplotlib figures, and write the corresponding `df1.csv`–`df4.csv` result tables.
+### Experiment entrypoints
 
-## Code-to-experiment map
+| Script | Controlled experiment | Displayed output | Updated CSV |
+| --- | --- | --- | --- |
+| `main.py` | Baseline propagation | `S/E/I/R` trajectories and a per-iteration propagation curve | `df1.csv` |
+| `main2.py` | Interest threshold | Cumulative participation $E+I+R=1-S$ | `df2.csv` |
+| `main3.py` | Pulse intensity | Cumulative participation $E+I+R=1-S$ | `df3.csv` |
+| `main4.py` | `k`-core removal | $E+I+R$, normalized by the original 324-node network | `df4.csv` |
 
-| Research component | File | Role |
+The inputs `nodes.csv` and `edges.csv` are included in the repository. Each script opens interactive Matplotlib figures and updates its corresponding CSV table. For the structural experiment, removed core nodes are outside the four dynamic states, while the denominator remains the original network size.
+
+## Code and repository map
+
+| Research layer | Main files | Role |
 | --- | --- | --- |
-| SNAP data conversion | `read_data.py` | Builds the directed CSV network from `facebook/0.edges` |
-| Random edge weights | `random_function.py` | Generates normalized edge influence weights |
-| Node influence | `leadrank.py` | Ranks users and assigns baseline influence |
-| Attention pulses | `Pulse_function.py` | Constructs the time-dependent pulse sequence |
-| Influence and thresholds | `parameter_calculate.py` | Computes incoming-edge bias, proactive/passive influence, and activation |
-| State transitions | `spread.py` | Updates `S`, `E`, `I`, and `R` populations |
-| Baseline experiment | `main.py` | Produces the baseline state curves and participation peaks |
-| Threshold intervention | `main2.py` | Compares different mean interest thresholds |
-| Pulse intervention | `main3.py` | Compares different pulse intensities |
-| Structural intervention | `main4.py` | Compares removal of different `k`-cores |
+| Network construction | `read_data.py`, `random_function.py`, `leadrank.py` | Build the directed graph, assign edge influence, and rank users |
+| Dynamic propagation | `Pulse_function.py`, `parameter_calculate.py`, `spread.py` | Generate pulses, accumulate influence, apply thresholds, and update states |
+| Experiments | `main.py`–`main4.py` | Run the baseline and three intervention families |
 
-## Repository structure
+<details>
+<summary><b>Repository structure</b></summary>
 
 ```text
 .
 ├── figures/
 │   ├── paper/                    # Figures 1–9 from the published article
-│   └── source/
-│       ├── result-plots/         # Full-size result plots used in the README
-│       ├── state-comparisons/    # Node-state comparison assets
-│       └── network-exports/      # Network visualization exports
+│   ├── readme/                   # README-specific visual summary
+│   └── source/                   # Full-resolution plots and visualization exports
 ├── gephi/                        # Gephi project files
 ├── facebook/                     # Stanford SNAP ego-Facebook data
 ├── 示例/                          # Small illustrative network inputs
@@ -321,12 +349,13 @@ The scripts read `nodes.csv` and `edges.csv`, display Matplotlib figures, and wr
 ├── parameter_calculate.py        # Influence and threshold calculations
 ├── spread.py                     # SEIR-style state transitions
 ├── Pulse_function.py             # Pulse-family construction
-├── leadrank.py                   # Node influence ranking
 ├── nodes.csv / edges.csv         # Processed 324-node directed network
 ├── df1.csv ... df4.csv           # Experiment result tables
 ├── requirements.txt              # Python dependencies
 └── CITATION.cff                  # Machine-readable citation metadata
 ```
+
+</details>
 
 The complete visual inventory is documented in [`figures/README.md`](figures/README.md).
 
@@ -348,6 +377,10 @@ The complete visual inventory is documented in [`figures/README.md`](figures/REA
 ```
 
 Machine-readable metadata is available in [`CITATION.cff`](CITATION.cff).
+
+## Data citation and acknowledgements
+
+The network data is derived from the [Stanford SNAP ego-Facebook dataset](https://snap.stanford.edu/data/ego-Facebook.html), introduced by J. McAuley and J. Leskovec in *Learning to Discover Social Circles in Ego Networks* (NeurIPS 2012). We thank the SNAP project for making the anonymized ego-network data available.
 
 ## License
 

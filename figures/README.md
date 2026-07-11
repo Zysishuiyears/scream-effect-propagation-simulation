@@ -20,7 +20,8 @@ All visual assets are grouped under `figures/`; Gephi project files are kept sep
 
 ## Source visuals
 
-- `source/result-plots/` contains full-size simulation outputs. The threshold plot used in the README carries the experiment labels `0.6`, `0.7`, `0.9`, `1.0`, and `1.1`.
+- `readme/visual-summary.png` is the README-specific visual abstract. It combines Paper Figure 6 (repeated propagation peaks) and Paper Figure 9 (`k`-core intervention) without altering either chart.
+- `source/result-plots/` contains full-size simulation outputs for the baseline state process, threshold comparison, pulse-intensity comparison, and `k`-core intervention. The threshold plot used in the README carries the experiment labels `0.6`, `0.7`, `0.9`, `1.0`, and `1.1`.
 - `source/state-comparisons/` contains the individual node-state panels used to assemble the intervention comparisons.
 - `source/network-exports/` contains raster, vector, and PDF exports of the social-network layout.
 
