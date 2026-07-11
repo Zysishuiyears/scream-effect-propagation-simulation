@@ -29,20 +29,15 @@ def total_pulse(t,starting):
     return total_pulse
     
 
-# 设置时间轴
-t = np.linspace(0, 100,101)
+if __name__ == '__main__':
+    # 设置时间轴并单独展示脉冲函数；被实验脚本导入时不弹出额外图窗。
+    t = np.linspace(0, 100, 101)
+    pulse = total_pulse(t, -1)
 
-# 调用脉冲函数生成脉冲信号
-t_on = 2  # 脉冲开始时间
-t_off = 8 # 脉冲结束时间
-amplitude = 1  # 脉冲幅度
-pulse = total_pulse(t,-1)
-
-# 绘制脉冲信号
-plt.plot(t, pulse)
-plt.xlabel('Time')
-plt.ylabel('Amplitude')
-plt.title('Pulse Function')
-plt.grid(True)
-plt.show()
+    plt.plot(t, pulse)
+    plt.xlabel('Time')
+    plt.ylabel('Amplitude')
+    plt.title('Pulse Function')
+    plt.grid(True)
+    plt.show()
 

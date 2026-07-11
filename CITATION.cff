@@ -16,9 +16,8 @@ authors:
 repository-code: "https://github.com/Zysishuiyears/scream-effect-propagation-simulation"
 url: "https://github.com/Zysishuiyears/scream-effect-propagation-simulation"
 abstract: >-
-  Legacy Python research code and archived experiment artifacts for a
-  pulse-driven SEIR-style model of bursty information diffusion on directed
-  weighted social networks.
+  Python simulation of a pulse-driven SEIR-style model for bursty information
+  diffusion and intervention on directed weighted social networks.
 keywords:
   - social network
   - information diffusion

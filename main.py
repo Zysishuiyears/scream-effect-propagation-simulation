@@ -89,7 +89,7 @@ for t in range(1,time_limit):
 
 #########################################################绘图
 # 设置ggplot风格
-plt.style.use('seaborn-whitegrid')
+plt.style.use('seaborn-v0_8-whitegrid')
 plt.rcParams['font.family'] = ['sans-serif']
 plt.rcParams['font.sans-serif'] = ['SimHei']
 
@@ -128,7 +128,7 @@ df1 = pd.DataFrame(data1)
 df1.to_csv('df1.csv')
 ################################################差分图
 # 设置ggplot风格
-plt.style.use('seaborn-whitegrid')
+plt.style.use('seaborn-v0_8-whitegrid')
 plt.rcParams['font.family'] = ['sans-serif']
 plt.rcParams['font.sans-serif'] = ['SimHei']
 

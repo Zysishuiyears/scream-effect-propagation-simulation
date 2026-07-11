@@ -99,7 +99,7 @@ S_Ratio,E_Ratio,I_Ratio,R_Ratio = mainrun(G,multiply,prob,16)
 Ratio_five = np.array(E_Ratio)+np.array(I_Ratio)+np.array(R_Ratio)
 #########################################################绘图
 # 设置ggplot风格
-plt.style.use('seaborn-whitegrid')
+plt.style.use('seaborn-v0_8-whitegrid')
 
 plt.rcParams['font.family'] = ['sans-serif']
 plt.rcParams['font.sans-serif'] = ['SimHei']
