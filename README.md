@@ -109,13 +109,13 @@ $$
 w_i^-(t)
 = \sum_{v_k\in N^-(v_i)}
 \widehat{w_k^+}(t-1)r_{ki}
-+ e^{-\lambda}w_i^-(t-1).
+\quad + e^{-\lambda}w_i^-(t-1).
 $$
 
 The user joins the propagation process only after this accumulated influence crosses their interest threshold `θ_i`:
 
 $$
-\chi_i(t)=\mathbf{1}\!\left[w_i^-(t)>\theta_i\right].
+\chi_i(t)=\mathbf{1}\left[w_i^-(t)>\theta_i\right].
 $$
 
 In short, **node importance determines who can amplify, the pulse family determines when amplification occurs, and edge weights plus interest thresholds determine whether that influence triggers a new propagator**.

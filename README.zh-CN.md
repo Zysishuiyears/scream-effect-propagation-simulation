@@ -109,13 +109,13 @@ $$
 w_i^-(t)
 = \sum_{v_k\in N^-(v_i)}
 \widehat{w_k^+}(t-1)r_{ki}
-+ e^{-\lambda}w_i^-(t-1).
+\quad + e^{-\lambda}w_i^-(t-1).
 $$
 
 只有当被动影响超过兴趣阈值 `θ_i` 时，用户才会加入传播：
 
 $$
-\chi_i(t)=\mathbf{1}\!\left[w_i^-(t)>\theta_i\right].
+\chi_i(t)=\mathbf{1}\left[w_i^-(t)>\theta_i\right].
 $$
 
 概括而言，**节点重要性决定“谁更有影响力”，脉冲函数族决定“何时突然放大”，边权与兴趣阈值决定“影响能否触发新的传播者”**。
