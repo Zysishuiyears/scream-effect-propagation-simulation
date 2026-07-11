@@ -258,7 +258,7 @@ python -m pip install -r requirements.txt
 `Schematic_diagram.py` additionally requires the optional Python package
 `pygraphviz` and a system Graphviz installation.
 
-## Candidate Usage — Unverified
+## Candidate Usage (Unverified)
 
 > [!CAUTION]
 > These commands are inferred from the current layout. They have not been
