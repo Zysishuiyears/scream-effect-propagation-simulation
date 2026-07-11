@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the associated article."
+title: "Scream Effect Propagation Simulation"
+type: software
+authors:
+  - family-names: Jiang
+    given-names: Zhengxu
+  - family-names: Yao
+    given-names: Jiaqi
+  - family-names: Meng
+    given-names: Lingjun
+  - family-names: Wang
+    given-names: Jian
+  - family-names: Cao
+    given-names: Yongchang
+repository-code: "https://github.com/Zysishuiyears/scream-effect-propagation-simulation"
+url: "https://github.com/Zysishuiyears/scream-effect-propagation-simulation"
+abstract: >-
+  Legacy Python research code and archived experiment artifacts for a
+  pulse-driven SEIR-style model of bursty information diffusion on directed
+  weighted social networks.
+keywords:
+  - social network
+  - information diffusion
+  - SEIR
+  - pulse function
+  - LeaderRank
+  - k-core
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Jiang
+      given-names: Zhengxu
+    - family-names: Yao
+      given-names: Jiaqi
+    - family-names: Meng
+      given-names: Lingjun
+    - family-names: Wang
+      given-names: Jian
+    - family-names: Cao
+      given-names: Yongchang
+  title: "Research of the Propagation Mechanism of Scream Effect and its Simulation"
+  journal: "Mathematical Modeling and Its Applications"
+  year: 2023
+  volume: 12
+  issue: 4
+  start: 64
+  end: 72
+  doi: "10.19943/j.2095-3070.jmmia.2023.04.09"

@@ -1,0 +1,33 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Virtual environments and local configuration
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# IDE, agent, and Spyder state
+.idea/
+.vscode/
+.codex/
+.agents/
+.spyproject/
+.spyderproject
+*.spydata
+
+# Packaging
+build/
+dist/
+*.egg-info/
+
+# OS and Office temporary files
+.DS_Store
+Thumbs.db
+~$*
