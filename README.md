@@ -83,7 +83,7 @@ A static transmission rate cannot explain the whole process. The model must capt
   <img src="figures/readme/watermarked_img_7519755930234941317.jpg" alt="Technical roadmap of the scream-effect propagation model and control strategies" width="1100">
 </p>
 
-<p align="center"><em>AI-assisted technical roadmap created by the authors in the Gemini interface using Gemini 3.5 Flash. The exported JPEG does not identify whether Nano Banana Pro served as the underlying image-generation model. This figure provides a conceptual overview; the definitions and equations below are the authoritative project description.</em></p>
+<p align="center"><em>AI-assisted technical roadmap created by the authors using Gemini 3.5 Flash. This figure provides a conceptual overview; the definitions and equations below are the authoritative project description.</em></p>
 
 ## Model overview
 

@@ -21,7 +21,7 @@ All visual assets are grouped under `figures/`; Gephi project files are kept sep
 ## Source visuals
 
 - `readme/visual-summary.png` is the README-specific visual abstract. It combines Paper Figure 6 (repeated propagation peaks) and Paper Figure 9 (`k`-core intervention) without altering either chart.
-- `readme/watermarked_img_7519755930234941317.jpg` is an AI-assisted technical roadmap created by the authors in the Gemini interface using Gemini 3.5 Flash. Its exported metadata does not identify whether Nano Banana Pro was the underlying image-generation model. The roadmap is conceptual; the README equations remain the authoritative technical description.
+- `readme/watermarked_img_7519755930234941317.jpg` is an AI-assisted technical roadmap created by the authors using Gemini 3.5 Flash. The roadmap is conceptual; the README equations remain the authoritative technical description.
 - `source/result-plots/` contains full-size simulation outputs for the baseline state process, threshold comparison, pulse-intensity comparison, and `k`-core intervention. The threshold plot used in the README carries the experiment labels `0.6`, `0.7`, `0.9`, `1.0`, and `1.1`.
 - `source/state-comparisons/` contains the individual node-state panels used to assemble the intervention comparisons.
 - `source/network-exports/` contains raster, vector, and PDF exports of the social-network layout.

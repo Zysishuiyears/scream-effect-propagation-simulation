@@ -83,7 +83,7 @@
   <img src="figures/readme/watermarked_img_7519755930234941317.jpg" alt="尖叫效应传播模型与控制策略技术路线图" width="1100">
 </p>
 
-<p align="center"><em>该技术路线图由作者在 Gemini 对话界面使用 Gemini 3.5 Flash 辅助制作。导出的 JPEG 未记录底层图像生成模型，因此无法确认是否调用了 Nano Banana Pro。图片用于呈现研究思路概览，准确的符号、公式与模型定义以下文为准。</em></p>
+<p align="center"><em>该技术路线图由作者使用 Gemini 3.5 Flash 辅助制作。图片用于呈现研究思路概览，准确的符号、公式与模型定义以下文为准。</em></p>
 
 ## 模型总览
 
