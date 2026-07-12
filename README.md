@@ -37,6 +37,7 @@
 
 <p>
   <a href="#background-and-contributions">Background</a> ·
+  <a href="#technical-roadmap">Roadmap</a> ·
   <a href="#model-overview">Model</a> ·
   <a href="#data-and-experiment-setup">Experiment</a> ·
   <a href="#baseline-propagation">Results</a> ·
@@ -75,6 +76,14 @@ A static transmission rate cannot explain the whole process. The model must capt
 1. **Pulse-driven temporal mechanism.** A family of attention pulses represents repeated outbreaks rather than smooth, constant influence.
 2. **Influence–threshold state dynamics.** LeaderRank, normalized incoming-edge weights, heterogeneous interest thresholds, and stochastic latent periods drive the `S → E → I → R` process.
 3. **Interpretable intervention design.** Raising thresholds, reducing pulse intensity, and removing selected `k`-cores target individual response, temporal amplification, and network structure, respectively.
+
+## Technical roadmap
+
+<p align="center">
+  <img src="figures/readme/watermarked_img_7519755930234941317.jpg" alt="Technical roadmap of the scream-effect propagation model and control strategies" width="1100">
+</p>
+
+<p align="center"><em>AI-assisted technical roadmap created by the authors in the Gemini interface using Gemini 3.5 Flash. The exported JPEG does not identify whether Nano Banana Pro served as the underlying image-generation model. This figure provides a conceptual overview; the definitions and equations below are the authoritative project description.</em></p>
 
 ## Model overview
 
