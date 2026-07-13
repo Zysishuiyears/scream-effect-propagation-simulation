@@ -76,8 +76,8 @@ for t in range(1,time_limit):
     S,E,I,R = spread(G, t, S, E, I, R, prob)
     
     for node in list(G.nodes):
-        name = locals()
-        G.add_node(node, name['sit'+str(i)] = G.nodes[node]['types'])
+        name = 'sit'+str(t)
+        G.add_node(node, **{name: G.nodes[node]['types']})
         
     
     
