@@ -115,7 +115,7 @@ flowchart LR
 | State | Interpretation in information diffusion | Transition |
 | --- | --- | --- |
 | `S` — Susceptible | Has not joined the diffusion process | Remains `S` until passive influence exceeds the threshold |
-| `E` — Exposed | Has been activated but is not yet propagating | Enters `I` after a latent time $T\sim\operatorname{Geo}(p)$ |
+| `E` — Exposed | Has been activated but is not yet propagating | Enters `I` after a latent time $T\sim\mathrm{Geo}(p)$ |
 | `I` — Propagating | Actively passes the information to downstream users | Enters `R` after its propagation paths are completed |
 | `R` — Removed | Has completed propagation and no longer participates | Terminal state for the current information item |
 
